@@ -28,7 +28,7 @@ $chain.ChainPolicy.CustomTrustStore.Add($rootCert)
 
 $chain.ChainPolicy.ExtraStore.Add($issuerCert)
 
-$chain.ChainPolicy.RevocationMode = [System.Security.Cryptography.X509Certificates.X509RevocationMode]::NoCheck
+$chain.ChainPolicy.RevocationMode = [System.Security.Cryptography.X509Certificates.X509RevocationMode]::Online
 
 $isValid = $chain.Build($SCEPcert)  
 
@@ -54,9 +54,6 @@ $TargetDeviceId = $Body.DeviceId
 $SerialNumber = $Body.SerialNumber
 
     try {
-        # Connect silently to Graph using the Function's System-Assigned Managed Identity
-        Connect-MgGraph -Identity -NoWelcome
-    
         # Find the corresponding Graph device object
         $deviceObject = Get-MgDevice -Filter "deviceId eq '$TargetDeviceId'"
  
