@@ -49,8 +49,8 @@ If ($Response.TargetName -eq $env:COMPUTERNAME) {
 
 $NewComputerName = $Response.TargetName
 
-$ScriptDirectory = "C:\ProgramData\Company\Scripts"
-$ScriptPath      = Join-Path $ScriptDirectory "RenameComputer.ps1"
+$ScriptDirectory = "# Your File Path "
+$ScriptPath      = Join-Path $ScriptDirectory "# YourPowershellScriptName.ps1"
 
 if (!(Test-Path $ScriptDirectory)) {
     New-Item -Path $ScriptDirectory -ItemType Directory -Force | Out-Null
