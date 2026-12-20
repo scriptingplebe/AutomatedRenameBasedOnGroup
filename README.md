@@ -179,6 +179,7 @@ The endpoint script checks whether `TargetName` is present. If the returned targ
 The source files in this repository are not yet production-ready. The following items remain to be completed or verified:
 
 - **Certificate selection on the endpoint:** The issuer filter in `LocalScript.PS1` is a placeholder. Confirm the intended certificate subject format and issuer matching value for the SCEP certificate.
+- **Letting Cert Expire After Use** Because the cert is only meant for authenticating to the Azure Function, it's best to have a target group of desktops that haven't been deployed and set the SCEP cert expiration to a week. This is where updating the group tag to indicate deployment is useful.
 - **Function certificate configuration:** `$rootThumbprint`, `$issuerThumbprint`, and the certificate-store paths in `run.ps1` are placeholders. The current script retrieves certificates using placeholder paths rather than resolving them from completed configuration.
 - **Group matching:** The group-name filter in `run.ps1` is a placeholder. Implement the actual group naming expression and define behavior for zero or multiple matching groups.
 - **Computer-name construction:** The `$NewComputerName` expression and the `TargetName` response value are placeholders. Return the calculated name using the documented six-character group prefix and BIOS serial number.
